@@ -1,0 +1,157 @@
+
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box; /* Inclui padding e borda no tamanho total do elemento */
+}
+
+/* CORPO DA PÁGINA */
+body {
+  font-family: Arial, Helvetica, sans-serif; /* Fonte principal */
+  line-height: 1.6; /* Espaçamento entre linhas */
+  color: black; /* Cor padrão do texto */
+  background-color: white; /* Cor de fundo */
+  padding: 20px; /* Espaçamento interno da página */
+}
+
+/* CONTAINER CENTRAL */
+.container {
+  max-width: 800px; /* Largura máxima do conteúdo */
+  margin: 0 auto; /* Centraliza horizontalmente */
+  background-color: #f9f9f9; /* Fundo do container */
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); /* Sombra suave */
+  border-radius: 10px; /* Bordas arredondadas */
+}
+
+/* CABEÇALHO PRINCIPAL */
+#main-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* Gradiente diagonal entre azul e roxo */
+  color: white; /* Cor do texto */
+  padding: 20px;
+  display: flex; /* Layout flexível */
+  align-items: center; /* Alinha itens verticalmente */
+  justify-content: space-between; /* Espaço entre elementos */
+  gap: 20px; /* Espaço entre os filhos */
+}
+
+/* INFORMAÇÕES PESSOAIS */
+.info-pessoal {
+  display: flex;
+  flex-direction: column; /* Coloca os elementos um abaixo do outro */
+}
+
+#main-header h1 {
+  font-size: 35px; /* Tamanho da fonte do título */
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+img {
+  border-radius: 10px; /* Bordas arredondadas */
+  border: 3px solid rgba(193, 192, 192, 0.3); /* Borda translúcida */
+}
+
+/* ENDEREÇO */
+address {
+  font-style: normal; /* Remove o itálico padrão */
+}
+
+address p {
+  margin-bottom: 10px;
+  font-size: 14px;
+  /* px = unidade de medida em pixels */
+}
+
+/* CONTEÚDO PRINCIPAL */
+article {
+  padding: 20px;
+}
+
+article h2 {
+  font-size: 20px;
+  color: rgb(77, 77, 77);
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* LISTA ESTILIZADA */
+article ol > li {
+  list-style: none; /* Remove a numeração padrão */
+  counter-increment: section; /* Ativa o contador automático */
+  margin-bottom: 20px;
+  position: relative; /* Necessário para ::before */
+  padding: 15px 20px 15px 50px; /* Espaço interno, com folga à esquerda */
+  background-color: rgb(238, 238, 238); /* Fundo cinza claro */
+  border-radius: 8px;
+  border-left: 4px solid #4a90e2; /* Borda azul à esquerda */
+}
+
+/* NÚMERO PERSONALIZADO DA LISTA */
+article ol > li::before {
+  content: counter(section); /* Mostra o número */
+  position: absolute;
+  left: -13px;
+  top: -13px;
+  background: #4a90e2; /* Fundo do número */
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%; /* Forma circular */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* OBS: 
+   - 'ol > li' = apenas filhos diretos
+   - 'ol li' = qualquer nível (inclusive aninhados)
+*/
+
+/* SEÇÕES */
+section {
+  background-color: #f9f9f9;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 5px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* LINKS */
+a {
+  color: rgb(97, 97, 232);
+  text-decoration: dotted; /* Sublinhado com estilo pontilhado */
+  border-bottom: 2px dotted; /* Linha pontilhada inferior */
+}
+
+a:hover {
+  color: blue;
+  border-bottom-style: solid; /* Linha sólida ao passar o mouse */
+}
+
+/* TÍTULO COM EFEITO */
+.titulo {
+  font-size: 100%;
+  font-weight: bold;
+  color: rgb(75, 75, 75);
+  margin-bottom: 20px;
+  transition: font-size 0.3s ease; /* Suaviza a transição */
+  cursor: pointer; /* Muda o cursor para mãozinha */
+}
+
+.titulo:hover {
+  font-size: 20px;
+  color: black;
+  /* transform: scale(1.05); // Removido por preferência */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15); /* Sombra leve no texto */
+}
+
+/* SUBTEXTO */
+#subtexto {
+  font-style: italic;
+  color: rgb(98, 98, 98);
+  font-size: 15px;
+}
